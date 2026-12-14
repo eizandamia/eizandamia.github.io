@@ -4,9 +4,266 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eiza Nur Damia | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Eiza Nur Damia Marzani | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eff6ff;
+            color: #172b4d;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: #082b66;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        /* PROFILE */
+        .hero {
+            min-height: 90vh;
+            padding: 80px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            background: linear-gradient(
+                135deg,
+                #bfdbfe,
+                #60a5fa,
+                #eff6ff
+            );
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            color: #082b66;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: #1d4ed8;
+        }
+
+        .hero h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+        }
+
+        .hero p {
+            line-height: 1.8;
+            color: #334e75;
+        }
+
+        .subtitle {
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #1d4ed8 !important;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #082b66;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+
+        .profile-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 260px;
+            box-shadow: 0 8px 25px #082b6630;
+        }
+
+        .profile-circle {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #60a5fa, #082b66);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto auto 20px;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .profile-box h2 {
+            color: #082b66;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .profile-box p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* SECTIONS */
+        section:not(.hero) {
+            padding: 80px 10%;
+            text-align: center;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 35px;
+            color: #082b66;
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        #education {
+            background: #ffffff;
+        }
+
+        #projects {
+            background: #dbeafe;
+        }
+
+        #certificates {
+            background: #eff6ff;
+        }
+
+        /* CARDS */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #93c5fd;
+            box-shadow: 0 5px 20px #082b6615;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #2563eb30;
+        }
+
+        .card h2 {
+            color: #1d4ed8;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #082b66;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .number {
+            display: inline-block;
+            background: #1d4ed8;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #082b66;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 2;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <!-- NAVIGATION -->
@@ -22,8 +279,10 @@
     </header>
 
     <!-- PROFILE -->
-    <section id="profile" class="hero">
+    <section class="hero" id="profile">
+
         <div class="hero-content">
+
             <p class="subtitle">WELCOME TO MY PORTFOLIO</p>
 
             <h1>
@@ -41,36 +300,55 @@
             </p>
 
             <a href="#education" class="btn">Explore More</a>
+
         </div>
 
         <div class="profile-box">
+
             <div class="profile-circle">EN</div>
+
             <h2>Eiza Nur Damia Marzani</h2>
+
             <p>Data Engineering Student</p>
             <p>Universiti Teknologi Malaysia</p>
+
         </div>
+
     </section>
 
     <!-- EDUCATION -->
-    <section id="education" class="section">
-        <h1>My Education</h1>
-        <p class="section-desc">My academic background</p>
+    <section id="education">
+
+        <h1 class="section-title">My Education</h1>
+
+        <p class="section-desc">
+            My academic background
+        </p>
 
         <div class="card">
+
             <h2>Universiti Teknologi Malaysia (UTM)</h2>
-            <h3>Bachelor of Computer Science (Data Engineering)</h3>
+
+            <h3>
+                Bachelor of Computer Science (Data Engineering)
+            </h3>
+
             <p>
                 Currently pursuing my studies in Computer Science
                 with a specialisation in Data Engineering.
                 Developing knowledge in programming, databases,
                 data management and technology.
             </p>
+
         </div>
+
     </section>
 
     <!-- PROJECTS & ACTIVITIES -->
-    <section id="projects" class="section light">
-        <h1>Projects & Activities</h1>
+    <section id="projects">
+
+        <h1 class="section-title">Projects & Activities</h1>
+
         <p class="section-desc">
             My activities and learning experiences
         </p>
@@ -78,40 +356,55 @@
         <div class="container">
 
             <div class="card">
+
                 <span class="number">01</span>
+
                 <h2>Industry Talk 1</h2>
+
                 <p>
                     Participated in Industry Talk 1 to gain
                     knowledge about the technology industry,
                     career opportunities and professional experience.
                 </p>
+
             </div>
 
             <div class="card">
+
                 <span class="number">02</span>
+
                 <h2>Industry Talk 2</h2>
+
                 <p>
                     Participated in Industry Talk 2 to understand
                     industry trends, real-world challenges and
                     professional development in technology.
                 </p>
+
             </div>
 
             <div class="card">
+
                 <span class="number">03</span>
+
                 <h2>Academic Projects</h2>
+
                 <p>
                     Academic and programming projects completed
                     throughout my Computer Science studies.
                 </p>
+
             </div>
 
         </div>
+
     </section>
 
     <!-- CERTIFICATES -->
-    <section id="certificates" class="section">
-        <h1>My Certificates</h1>
+    <section id="certificates">
+
+        <h1 class="section-title">My Certificates</h1>
+
         <p class="section-desc">
             My achievements and certifications
         </p>
@@ -119,24 +412,33 @@
         <div class="container">
 
             <div class="card">
+
                 <h2>Certificate 1</h2>
+
                 <p>Certificate Name</p>
                 <p>Issuing Organisation | Year</p>
+
             </div>
 
             <div class="card">
+
                 <h2>Certificate 2</h2>
+
                 <p>Certificate Name</p>
                 <p>Issuing Organisation | Year</p>
+
             </div>
 
         </div>
+
     </section>
 
     <!-- FOOTER -->
     <footer>
+
         <p>© 2026 Eiza Nur Damia Marzani</p>
         <p>Personal Portfolio | UTM</p>
+
     </footer>
 
 </body>
