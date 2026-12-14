@@ -2,1224 +2,1065 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Eiza Nur Damia Marzani - Computer Science (Data Engineering) Student Portfolio">
-
-    <title>Eiza Nur Damia | Personal Portfolio</title>
-
-    <script>
-        // Apply saved theme before page rendering
-        (function () {
-            const savedTheme = localStorage.getItem("portfolio-theme") || "light";
-            document.documentElement.setAttribute("data-theme", savedTheme);
-        })();
-    </script>
-
-    <style>
-
-        /* =====================================
-           1. GLOBAL SETTINGS & COLOUR PALETTE
-        ===================================== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            color-scheme: light;
-
-            --bg: #f7f8fd;
-            --surface: #ffffff;
-            --surface-alt: #edf2ff;
-
-            --text: #293653;
-            --muted: #71809b;
-            --heading: #344b7a;
-            --primary: #5876c8;
-
-            --border: #dce4f5;
-            --shadow: 0 10px 30px rgba(67, 85, 140, 0.10);
-
-            --blue: #dce8ff;
-            --purple: #e9ddff;
-            --pink: #ffe2ed;
-            --mint: #ddf3e9;
-            --yellow: #fff0d4;
-        }
-
-        /* DARK MODE */
-
-        [data-theme="dark"] {
-            color-scheme: dark;
-
-            --bg: #191d2e;
-            --surface: #242a40;
-            --surface-alt: #303751;
-
-            --text: #e8eaf5;
-            --muted: #b0b9d0;
-            --heading: #d7dfff;
-            --primary: #a4b9ff;
-
-            --border: #414b69;
-            --shadow: 0 10px 30px rgba(0,0,0,0.2);
-
-            --blue: #293b60;
-            --purple: #44355f;
-            --pink: #54374c;
-            --mint: #294c43;
-            --yellow: #594a35;
-        }
-
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            transition: background 0.35s, color 0.35s;
-        }
-
-        a {
-            transition: 0.3s ease;
-        }
-
-        /* =====================================
-           2. NAVIGATION BAR
-        ===================================== */
-
-        header {
-            background: var(--surface);
-            padding: 18px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-
-            position: sticky;
-            top: 0;
-            z-index: 100;
-
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 4px 20px rgba(40,60,110,0.08);
-        }
-
-        .logo {
-            color: var(--heading);
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 18px;
-        }
-
-        nav a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        /* THEME BUTTON */
-
-        .theme-toggle {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-
-            padding: 10px 15px;
-
-            border: 1px solid var(--border);
-            border-radius: 30px;
-
-            background: var(--surface-alt);
-            color: var(--text);
-
-            font-size: 13px;
-            font-weight: bold;
-
-            cursor: pointer;
-            white-space: nowrap;
-
-            transition: 0.3s;
-        }
-
-        .theme-toggle:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
-        }
-
-        /* =====================================
-           3. HERO / PROFILE SECTION
-        ===================================== */
-
-        .hero {
-            min-height: 90vh;
-            padding: 80px 10%;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 50px;
-
-            background: linear-gradient(
-                125deg,
-                #dce8ff 0%,
-                #e9ddff 50%,
-                #ffe2ed 100%
-            );
-        }
-
-        [data-theme="dark"] .hero {
-            background: linear-gradient(
-                125deg,
-                #263653 0%,
-                #3d3155 50%,
-                #503447 100%
-            );
-        }
-
-        .hero-content {
-            max-width: 650px;
-        }
-
-        .subtitle {
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 3px;
-            color: #5876c8;
-        }
-
-        .hero h1 {
-            font-size: 52px;
-            line-height: 1.2;
-            color: #344b7a;
-            margin: 20px 0;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(
-                90deg,
-                #5876c8,
-                #a078cf,
-                #d77f9f
-            );
-
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        [data-theme="dark"] .hero h1,
-        [data-theme="dark"] .hero h2,
-        [data-theme="dark"] .hero .subtitle {
-            color: #e2e8ff;
-        }
-
-        [data-theme="dark"] .hero h1 span {
-            background: linear-gradient(
-                90deg,
-                #a9c2ff,
-                #d4aaff,
-                #ffb6d0
-            );
-
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero h2 {
-            font-size: 21px;
-            margin-bottom: 20px;
-            color: #586c9b;
-        }
-
-        .hero p {
-            line-height: 1.9;
-            color: #526484;
-        }
-
-        [data-theme="dark"] .hero p {
-            color: #d4d9eb;
-        }
-
-        .btn {
-            display: inline-block;
-            margin-top: 28px;
-            padding: 14px 28px;
-
-            background: linear-gradient(120deg, #5876c8, #9276cf);
-            color: white;
-
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-
-            box-shadow: 0 5px 15px rgba(88,118,200,0.2);
-        }
-
-        .btn:hover {
-            background: linear-gradient(120deg, #7869cf, #d17da5);
-            transform: translateY(-4px);
-        }
-
-        /* PROFILE IMAGE CARD */
-
-        .profile-box {
-            background: white;
-            padding: 22px;
-            border-radius: 22px;
-
-            text-align: center;
-            min-width: 280px;
-
-            border: 1px solid #ffffff;
-            box-shadow: 0 15px 40px rgba(67,85,140,0.15);
-
-            transition: 0.3s;
-        }
-
-        [data-theme="dark"] .profile-box {
-            background: var(--surface);
-            border-color: var(--border);
-        }
-
-        .profile-box:hover {
-            transform: translateY(-8px);
-        }
-
-        .profile-img {
-            width: 230px;
-            height: 280px;
-            object-fit: cover;
-            border-radius: 17px;
-            margin-bottom: 18px;
-        }
-
-        .profile-box h2 {
-            color: #344b7a;
-            font-size: 19px;
-            margin-bottom: 10px;
-        }
-
-        [data-theme="dark"] .profile-box h2 {
-            color: var(--heading);
-        }
-
-        .profile-box p {
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        /* =====================================
-           4. GENERAL SECTION SETTINGS
-        ===================================== */
-
-        section:not(.hero) {
-            padding: 85px 10%;
-            text-align: center;
-            scroll-margin-top: 80px;
-        }
-
-        .section-title {
-            font-size: 36px;
-            color: var(--heading);
-            margin-bottom: 15px;
-        }
-
-        .section-desc {
-            color: var(--muted);
-            margin-bottom: 45px;
-            line-height: 1.8;
-        }
-
-        #about {
-            background: var(--surface);
-        }
-
-        #education {
-            background: var(--bg);
-        }
-
-        #projects {
-            background: var(--blue);
-        }
-
-        #learning {
-            background: var(--surface);
-        }
-
-        #certificates {
-            background: var(--purple);
-        }
-
-        #contact {
-            background: var(--pink);
-        }
-
-        /* =====================================
-           5. ABOUT ME
-        ===================================== */
-
-        .about-content {
-            max-width: 850px;
-            margin: auto;
-        }
-
-        .about-content p {
-            color: var(--muted);
-            line-height: 2;
-            font-size: 16px;
-        }
-
-        /* =====================================
-           6. EDUCATION & PROJECT CARDS
-        ===================================== */
-
-        .container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .card {
-            background: var(--surface);
-            padding: 30px;
-
-            border-radius: 20px;
-            border: 1px solid var(--border);
-
-            box-shadow: var(--shadow);
-
-            text-align: left;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(80,90,150,0.15);
-        }
-
-        /* DIFFERENT COLOUR ACCENTS */
-
-        .card:nth-child(4n+1) {
-            border-top: 5px solid #8aa8e8;
-        }
-
-        .card:nth-child(4n+2) {
-            border-top: 5px solid #b69be6;
-        }
-
-        .card:nth-child(4n+3) {
-            border-top: 5px solid #e5a3bc;
-        }
-
-        .card:nth-child(4n+4) {
-            border-top: 5px solid #88c8ae;
-        }
-
-        .card h2 {
-            color: var(--heading);
-            margin-bottom: 15px;
-            font-size: 21px;
-        }
-
-        .card h3 {
-            color: var(--primary);
-            margin-bottom: 12px;
-            font-size: 16px;
-        }
-
-        .card p {
-            color: var(--muted);
-            line-height: 1.8;
-            font-size: 14px;
-        }
-
-        .number {
-            display: inline-block;
-
-            background: linear-gradient(120deg, #5876c8, #a17bcf);
-            color: white;
-
-            padding: 8px 16px;
-            border-radius: 30px;
-
-            margin-bottom: 18px;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        /* =====================================
-           7. PROJECT POSTERS & LINKS
-        ===================================== */
-
-        .project-poster {
-            width: 100%;
-            height: 230px;
-
-            object-fit: contain;
-            background: var(--surface-alt);
-
-            border-radius: 13px;
-            margin-bottom: 20px;
-        }
-
-        .project-link {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 22px;
-
-            background: linear-gradient(120deg, #5876c8, #9276cf);
-            color: white;
-
-            text-decoration: none;
-            border-radius: 30px;
-
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .project-link:hover {
-            background: linear-gradient(120deg, #7869cf, #d17da5);
-            transform: translateY(-3px);
-        }
-
-        /* =====================================
-           8. LEARNING & SKILLS
-        ===================================== */
-
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .skill {
-            background: var(--blue);
-            color: #405b91;
-
-            padding: 25px;
-            border-radius: 18px;
-
-            border: 1px solid #c6d7fa;
-
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .skill:nth-child(3n+2) {
-            background: var(--purple);
-            color: #765b9c;
-            border-color: #dfcef8;
-        }
-
-        .skill:nth-child(3n+3) {
-            background: var(--mint);
-            color: #477765;
-            border-color: #c6e8d7;
-        }
-
-        [data-theme="dark"] .skill {
-            color: #e1e8ff;
-            border-color: var(--border);
-        }
-
-        .skill:hover {
-            transform: translateY(-7px);
-            box-shadow: var(--shadow);
-        }
-
-        /* =====================================
-           9. CONTACT
-        ===================================== */
-
-        .contact-content {
-            max-width: 700px;
-            margin: auto;
-        }
-
-        .contact-content p {
-            color: var(--muted);
-            line-height: 1.9;
-            margin-bottom: 30px;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .social-links a {
-            display: inline-block;
-            padding: 13px 25px;
-
-            background: linear-gradient(120deg, #5876c8, #9276cf);
-            color: white;
-
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .social-links a:hover {
-            background: linear-gradient(120deg, #7869cf, #d17da5);
-            transform: translateY(-4px);
-        }
-
-        /* =====================================
-           10. FOOTER
-        ===================================== */
-
-        footer {
-            background: var(--surface);
-            color: var(--muted);
-
-            text-align: center;
-            padding: 30px 15px;
-
-            line-height: 2;
-            border-top: 1px solid var(--border);
-            font-size: 13px;
-        }
-
-        /* =====================================
-           11. RESPONSIVE DESIGN
-        ===================================== */
-
-        @media (max-width: 1000px) {
-
-            header {
-                padding: 18px 4%;
-                flex-wrap: wrap;
-            }
-
-            nav {
-                gap: 12px;
-            }
-
-            nav a {
-                font-size: 12px;
-            }
-
-            .hero {
-                padding: 70px 6%;
-            }
-        }
-
-        @media (max-width: 768px) {
-
-            header {
-                flex-direction: column;
-                gap: 18px;
-            }
-
-            nav {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-            }
-
-            nav a {
-                margin: 0;
-            }
-
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 65px 7%;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-
-            .hero h2 {
-                font-size: 18px;
-            }
-
-            .profile-box {
-                width: 100%;
-                max-width: 330px;
-            }
-
-            .container {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            section:not(.hero) {
-                padding: 65px 7%;
-            }
-
-            .section-title {
-                font-size: 30px;
-            }
-        }
-
-        @media (max-width: 480px) {
-
-            .skills-container {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 33px;
-            }
-
-            .theme-toggle {
-                font-size: 12px;
-            }
-
-            .profile-img {
-                width: 200px;
-                height: 250px;
-            }
-
-            .card {
-                padding: 23px;
-            }
-        }
-
-        /* =====================================
-           12. ACCESSIBILITY
-        ===================================== */
-
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid var(--primary);
-            outline-offset: 4px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-            }
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Eiza Nur Damia Marzani - Data Engineering Student Portfolio">
+<title>Eiza Nur Damia | Creative Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+(function(){
+    const theme = localStorage.getItem("portfolio-theme") || "light";
+    document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+
+<style>
+/* =================================
+   1. COLOUR PALETTE
+================================= */
+
+:root {
+    color-scheme: light;
+    --bg: #a9c4d7;
+    --paper: #fffaf0;
+    --paper2: #f8f0df;
+    --text: #59402e;
+    --muted: #887666;
+    --heading: #57351f;
+    --blue: #aec8dc;
+    --blue-dark: #789cb7;
+    --pink: #f1c9c9;
+    --yellow: #f6e6a5;
+    --mint: #d7e7d9;
+    --border: #e8dcc8;
+    --shadow: 0 8px 24px rgba(76, 57, 39, .10);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #202c3b;
+    --paper: #303744;
+    --paper2: #394252;
+    --text: #eee4d8;
+    --muted: #c0b5a9;
+    --heading: #f3dfc8;
+    --blue: #344b61;
+    --blue-dark: #829eb7;
+    --pink: #624b54;
+    --yellow: #665c40;
+    --mint: #405a50;
+    --border: #4d5966;
+    --shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+
+/* =================================
+   2. GLOBAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background .3s, color .3s;
+}
+
+/* Blue and white striped background */
+
+.page-background {
+    background-color: var(--bg);
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 28px,
+        rgba(255,255,255,.36) 28px,
+        rgba(255,255,255,.36) 43px
+    );
+}
+
+[data-theme="dark"] .page-background {
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 28px,
+        rgba(255,255,255,.045) 28px,
+        rgba(255,255,255,.045) 43px
+    );
+}
+
+a {
+    transition: .3s ease;
+}
+
+/* =================================
+   3. NAVIGATION
+================================= */
+
+header {
+    background: var(--paper);
+    padding: 16px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(65,45,30,.10);
+    border-bottom: 3px solid var(--blue);
+}
+
+.logo {
+    font-family: 'Caveat', cursive;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--heading);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 17px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: var(--blue-dark);
+}
+
+.theme-toggle {
+    padding: 9px 15px;
+    background: var(--blue);
+    color: var(--heading);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    background: var(--yellow);
+}
+
+/* =================================
+   4. HERO
+================================= */
+
+.hero {
+    min-height: 88vh;
+    padding: 75px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 45px;
+    background: linear-gradient(
+        135deg,
+        #b8cfdf,
+        #e4eaf0,
+        #d8c9b8
+    );
+}
+
+[data-theme="dark"] .hero {
+    background: linear-gradient(
+        135deg,
+        #344a60,
+        #3e4350,
+        #51443f
+    );
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle {
+    color: #617f96;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(48px, 6vw, 75px);
+    color: var(--heading);
+    line-height: 1.05;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: #8b6548;
+}
+
+[data-theme="dark"] .hero h1 span {
+    color: #d7b99b;
+}
+
+.hero h2 {
+    font-size: 19px;
+    color: var(--text);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #65594f;
+    line-height: 1.9;
+}
+
+[data-theme="dark"] .hero p,
+[data-theme="dark"] .subtitle {
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: var(--heading);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    box-shadow: 4px 4px 0 var(--blue-dark);
+}
+
+.btn:hover {
+    transform: translate(-2px,-2px);
+    box-shadow: 6px 6px 0 var(--blue-dark);
+}
+
+/* Profile card */
+
+.profile-box {
+    background: var(--paper);
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    text-align: center;
+    min-width: 280px;
+    transform: rotate(1deg);
+    position: relative;
+}
+
+.profile-box::before {
+    content: "✿";
+    position: absolute;
+    top: -23px;
+    left: -18px;
+    color: var(--blue-dark);
+    font-size: 35px;
+}
+
+.profile-img {
+    width: 230px;
+    height: 280px;
+    object-fit: cover;
+    border: 5px solid white;
+    margin-bottom: 12px;
+}
+
+.profile-box h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    color: var(--heading);
+}
+
+.profile-box p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =================================
+   5. GENERAL SECTIONS
+================================= */
+
+section:not(.hero) {
+    padding: 75px 10%;
+    text-align: center;
+    scroll-margin-top: 90px;
+}
+
+#about, #learning {
+    background: var(--paper);
+}
+
+#education, #projects {
+    background: var(--blue);
+}
+
+#certificates {
+    background: var(--paper2);
+}
+
+#contact {
+    background: var(--pink);
+}
+
+.section-title {
+    font-family: 'Caveat', cursive;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 5px;
+}
+
+.section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+/* Small decorative underline */
+
+.section-title::after {
+    content: " ✿";
+    color: var(--blue-dark);
+    font-size: 22px;
+}
+
+/* =================================
+   6. ABOUT ME
+================================= */
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    background: var(--paper2);
+    padding: 35px;
+    border-left: 5px solid var(--blue-dark);
+    text-align: left;
+    box-shadow: var(--shadow);
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* =================================
+   7. CARDS
+================================= */
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: var(--paper);
+    padding: 27px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    text-align: left;
+    position: relative;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px) rotate(-.3deg);
+    box-shadow: 0 13px 30px rgba(60,45,30,.16);
+}
+
+.card:nth-child(4n+1) {
+    border-top: 5px solid #8eafc5;
+}
+
+.card:nth-child(4n+2) {
+    border-top: 5px solid #c9a7a3;
+}
+
+.card:nth-child(4n+3) {
+    border-top: 5px solid #d8c27d;
+}
+
+.card:nth-child(4n+4) {
+    border-top: 5px solid #94b4a0;
+}
+
+.card h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 29px;
+    color: var(--heading);
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: var(--blue-dark);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.number {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--yellow);
+    color: var(--heading);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   8. PROJECTS
+================================= */
+
+.project-poster {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: var(--paper2);
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 9px 18px;
+    background: var(--blue-dark);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.project-link:hover {
+    background: var(--heading);
+}
+
+/* =================================
+   9. SKILLS
+================================= */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill {
+    padding: 23px 15px;
+    background: var(--blue);
+    color: var(--heading);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.skill:nth-child(3n+2) {
+    background: var(--pink);
+}
+
+.skill:nth-child(3n+3) {
+    background: var(--mint);
+}
+
+.skill:nth-child(4n) {
+    background: var(--yellow);
+}
+
+.skill:hover {
+    transform: translateY(-5px) rotate(-1deg);
+    box-shadow: var(--shadow);
+}
+
+/* =================================
+   10. CONTACT
+================================= */
+
+.contact-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.contact-content p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.social-links a {
+    display: inline-block;
+    padding: 11px 23px;
+    background: var(--heading);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    border: 2px solid var(--heading);
+}
+
+.social-links a:hover {
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+    transform: translateY(-4px);
+}
+
+/* =================================
+   11. FOOTER
+================================= */
+
+footer {
+    background: var(--paper);
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+    border-top: 5px solid var(--blue);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* =================================
+   12. TRANSITIONS
+================================= */
+
+header, section, .card, .profile-box,
+.skill, footer, .about-content {
+    transition: background .3s ease,
+                color .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+}
+
+/* =================================
+   13. RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 50px;
+    }
+
+    .profile-box {
+        width: 100%;
+        max-width: 330px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section:not(.hero) {
+        padding: 60px 7%;
+    }
+
+    .section-title {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 480px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .about-content {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
 </head>
 
-<body>
+<body class="page-background">
 
-    <!-- =====================================
-         NAVIGATION
-    ====================================== -->
+<!-- NAVIGATION -->
 
-    <header>
+<header>
+    <div class="logo">EN.</div>
 
-        <div class="logo">EN.</div>
+    <nav>
+        <a href="#profile">Profile</a>
+        <a href="#about">About Me</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#learning">Learning</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-        <nav>
-            <a href="#profile">Profile</a>
-            <a href="#about">About Me</a>
-            <a href="#education">Education</a>
-            <a href="#projects">Projects</a>
-            <a href="#learning">Learning</a>
-            <a href="#certificates">Certificates</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-        <button
-            id="theme-toggle"
-            class="theme-toggle"
-            type="button"
-            aria-label="Switch to dark mode"
-        >
-            <span id="theme-icon">🌙</span>
-            <span id="theme-label">Dark Mode</span>
-        </button>
-
-    </header>
+    <button id="theme-toggle" class="theme-toggle" type="button">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark Mode</span>
+    </button>
+</header>
 
 
-    <!-- =====================================
-         PROFILE / HERO
-    ====================================== -->
+<!-- PROFILE -->
 
-    <section class="hero" id="profile">
+<section class="hero" id="profile">
 
-        <div class="hero-content">
+    <div class="hero-content">
 
-            <p class="subtitle">WELCOME TO MY PORTFOLIO</p>
+        <p class="subtitle">WELCOME TO MY PORTFOLIO ✦</p>
 
-            <h1>
-                Hi, I'm <br>
-                <span>Eiza Nur Damia</span>
-            </h1>
+        <h1>
+            Hi, I'm <br>
+            <span>Eiza Nur Damia</span>
+        </h1>
 
-            <h2>Computer Science (Data Engineering) Student</h2>
+        <h2>Computer Science (Data Engineering) Student</h2>
+
+        <p>
+            A Computer Science student specializing in Data
+            Engineering, exploring the world of technology,
+            data and building innovative solutions.
+            Always curious, always learning.
+        </p>
+
+        <a href="#about" class="btn">Explore More ✿</a>
+
+    </div>
+
+    <div class="profile-box">
+
+        <img src="IMG_2038.jpeg"
+             alt="Eiza Nur Damia"
+             class="profile-img">
+
+        <h2>Eiza Nur Damia Marzani</h2>
+
+        <p>Data Engineering Student</p>
+        <p>Universiti Teknologi Malaysia</p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT ME -->
+
+<section id="about">
+
+    <h1 class="section-title">About Me</h1>
+
+    <p class="section-desc">A little introduction about myself</p>
+
+    <div class="about-content">
+
+        <p>
+            Hi, I'm Eiza Nur Damia. I am currently a
+            Computer Science student specializing in
+            Data Engineering at Universiti Teknologi
+            Malaysia (UTM).
+        </p>
+
+        <br>
+
+        <p>
+            I am passionate about exploring how technology
+            and data can shape the world around us. As a
+            Data Engineering student, I enjoy learning how
+            to transform raw data into meaningful insights
+            and build solutions that make a difference.
+        </p>
+
+        <br>
+
+        <p>
+            I believe in continuous learning, exploring
+            new ideas and improving my technical skills.
+            I am always curious about new technologies
+            and the opportunities they bring.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <h1 class="section-title">My Education</h1>
+
+    <p class="section-desc">
+        My academic journey and educational background
+    </p>
+
+    <div class="container">
+
+        <div class="card">
+
+            <span class="number">2026 - PRESENT</span>
+
+            <h2>Universiti Teknologi Malaysia (UTM)</h2>
+
+            <h3>Bachelor of Computer Science (Data Engineering)</h3>
 
             <p>
-                A Computer Science student specializing in Data
-                Engineering, exploring the world of technology,
-                data and building innovative solutions.
-                Always curious, always learning.
+                Currently pursuing my degree in Computer Science
+                specialising in Data Engineering at Universiti
+                Teknologi Malaysia (UTM).
             </p>
 
-            <a href="#about" class="btn">Explore More ✨</a>
-
         </div>
 
+        <div class="card">
 
-        <div class="profile-box">
+            <span class="number">2025 - 2026</span>
 
-            <img
-                src="IMG_2038.jpeg"
-                alt="Eiza Nur Damia"
-                class="profile-img"
-            >
+            <h2>Universiti Teknologi MARA (UiTM)</h2>
 
-            <h2>Eiza Nur Damia Marzani</h2>
-
-            <p>Data Engineering Student</p>
-            <p>Universiti Teknologi Malaysia</p>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================
-         ABOUT ME
-    ====================================== -->
-
-    <section id="about">
-
-        <h1 class="section-title">About Me</h1>
-
-        <p class="section-desc">
-            Get to know me better ✨
-        </p>
-
-        <div class="about-content">
+            <h3>Foundation in Science</h3>
 
             <p>
-                Hi, I'm Eiza Nur Damia. I am currently a
-                Computer Science student specializing in
-                Data Engineering at Universiti Teknologi
-                Malaysia (UTM).
+                Completed pre-university studies in Foundation
+                in Science, building a strong academic foundation
+                in scientific and analytical subjects.
             </p>
 
-            <br>
+        </div>
+
+        <div class="card">
+
+            <span class="number">2023 - 2024</span>
+
+            <h2>MRSM ATM Bera</h2>
+
+            <h3>Secondary Education</h3>
 
             <p>
-                I am passionate about exploring how technology
-                and data can shape the world around us. As a
-                Data Engineering student, I enjoy learning how
-                to transform raw data into meaningful insights
-                and build solutions that make a difference.
+                Completed secondary school education at
+                Maktab Rendah Sains MARA ATM Bera.
             </p>
 
-            <br>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS & ACTIVITIES -->
+
+<section id="projects">
+
+    <h1 class="section-title">Projects & Activities</h1>
+
+    <p class="section-desc">
+        My activities and learning experiences
+    </p>
+
+    <div class="container">
+
+        <div class="card">
+
+            <span class="number">01</span>
+
+            <img src="creative-thinking-poster.png"
+                 alt="Industry Talk 1 poster"
+                 class="project-poster">
+
+            <h2>Industry Talk 1: Creative Thinking</h2>
 
             <p>
-                I believe in continuous learning, exploring
-                new ideas and improving my technical skills.
-                I am always curious about new technologies
-                and the opportunities they bring.
+                An insightful talk exploring how creative thinking
+                inspires fresh ideas and innovative approaches
+                to everyday challenges.
             </p>
 
-        </div>
-
-    </section>
-
-
-    <!-- =====================================
-         EDUCATION
-    ====================================== -->
-
-    <section id="education">
-
-        <h1 class="section-title">My Education</h1>
-
-        <p class="section-desc">
-            My academic journey and educational background
-        </p>
-
-        <div class="container">
-
-            <!-- UTM -->
-
-            <div class="card">
-
-                <span class="number">2026 - PRESENT</span>
-
-                <h2>Universiti Teknologi Malaysia (UTM)</h2>
-
-                <h3>
-                    Bachelor of Computer Science
-                    (Data Engineering)
-                </h3>
-
-                <p>
-                    Currently pursuing my degree in Computer Science
-                    specialising in Data Engineering at Universiti
-                    Teknologi Malaysia (UTM).
-                </p>
-
-            </div>
-
-
-            <!-- UiTM -->
-
-            <div class="card">
-
-                <span class="number">2025 - 2026</span>
-
-                <h2>Universiti Teknologi MARA (UiTM)</h2>
-
-                <h3>Foundation in Science</h3>
-
-                <p>
-                    Completed pre-university studies in Foundation
-                    in Science, building a strong academic foundation
-                    in scientific and analytical subjects.
-                </p>
-
-            </div>
-
-
-            <!-- MRSM -->
-
-            <div class="card">
-
-                <span class="number">2023 - 2024</span>
-
-                <h2>MRSM ATM Bera</h2>
-
-                <h3>Secondary Education</h3>
-
-                <p>
-                    Completed secondary school education at
-                    Maktab Rendah Sains MARA ATM Bera.
-                </p>
-
-            </div>
+            <a href="industry-talk-creative-thinking.html"
+               class="project-link">
+                View Project →
+            </a>
 
         </div>
 
-    </section>
+        <div class="card">
 
+            <span class="number">02</span>
 
-    <!-- =====================================
-         PROJECTS & ACTIVITIES
-    ====================================== -->
+            <img src="industry-talk-2-ortech-poster.jpg"
+                 alt="Industry Talk 2 ORTECH poster"
+                 class="project-poster">
 
-    <section id="projects">
-
-        <h1 class="section-title">Projects & Activities</h1>
-
-        <p class="section-desc">
-            My activities and learning experiences
-        </p>
-
-        <div class="container">
-
-            <!-- INDUSTRY TALK 1 -->
-
-            <div class="card">
-
-                <span class="number">01</span>
-
-                <img
-                    src="creative-thinking-poster.png"
-                    alt="Industry Talk 1: Creative Thinking poster"
-                    class="project-poster"
-                >
-
-                <h2>Industry Talk 1: Creative Thinking</h2>
-
-                <p>
-                    An insightful talk exploring how creative thinking
-                    inspires fresh ideas and innovative approaches
-                    to everyday challenges.
-                </p>
-
-                <a
-                    href="industry-talk-creative-thinking.html"
-                    class="project-link"
-                >
-                    View Project
-                </a>
-
-            </div>
-
-
-            <!-- INDUSTRY TALK 2 -->
-
-            <div class="card">
-
-                <span class="number">02</span>
-
-                <img
-                    src="industry-talk-2-ortech-poster.jpg"
-                    alt="Industry Talk 2: Case Study ORTECH poster"
-                    class="project-poster"
-                >
-
-                <h2>Industry Talk 2: Case Study ORTECH</h2>
-
-                <p>
-                    An insightful industry session introducing an
-                    ORTECH case study and the role of Analytics
-                    Engineering through a professional industry
-                    perspective.
-                </p>
-
-                <a
-                    href="industry-talk-2-ortech.html"
-                    class="project-link"
-                >
-                    View Project
-                </a>
-
-            </div>
-
-
-            <!-- ACADEMIC PROJECTS -->
-
-            <div class="card">
-
-                <span class="number">03</span>
-
-                <h2>Academic Projects</h2>
-
-                <p>
-                    Academic and programming projects completed
-                    throughout my Computer Science studies.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================
-         LEARNING & SKILLS
-    ====================================== -->
-
-    <section id="learning">
-
-        <h1 class="section-title">Learning & Skills</h1>
-
-        <p class="section-desc">
-            Technologies and subjects I am currently exploring
-        </p>
-
-        <div class="skills-container">
-
-            <div class="skill">C++ Programming</div>
-
-            <div class="skill">Computer System</div>
-
-            <div class="skill">Cloud Computing</div>
-
-            <div class="skill">Database</div>
-
-            <div class="skill">Data Analytics</div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================
-         CERTIFICATES
-    ====================================== -->
-
-    <section id="certificates">
-
-        <h1 class="section-title">My Certificates</h1>
-
-        <p class="section-desc">
-            My achievements and professional certifications.
-        </p>
-
-        <div class="container">
-
-            <div class="card">
-
-                <span class="number">COMING SOON</span>
-
-                <h2>Certificates Coming Soon ✨</h2>
-
-                <p>
-                    My certificates will be added here soon.
-                    Stay tuned for future updates!
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================
-         CONTACT
-    ====================================== -->
-
-    <section id="contact">
-
-        <h1 class="section-title">Connect With Me</h1>
-
-        <p class="section-desc">
-            Let's connect and share ideas!
-        </p>
-
-        <div class="contact-content">
+            <h2>Industry Talk 2: Case Study ORTECH</h2>
 
             <p>
-                Currently open to collaborations, internships,
-                and interesting conversations.
-                Feel free to reach out through my social platforms.
+                An insightful industry session introducing an
+                ORTECH case study and the role of Analytics
+                Engineering through a professional industry
+                perspective.
             </p>
 
-            <div class="social-links">
-
-                <a href="mailto:eizanurdamia@graduate.com.my">
-                    Email
-                </a>
-
-                <a
-                    href="https://www.linkedin.com/in/eiza-nur-damia-marzani-491257445"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    LinkedIn
-                </a>
-
-                <a
-                    href="https://github.com/eizandamia"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-
-            </div>
+            <a href="industry-talk-2-ortech.html"
+               class="project-link">
+                View Project →
+            </a>
 
         </div>
 
-    </section>
+        <div class="card">
+
+            <span class="number">03</span>
+
+            <h2>Academic Projects</h2>
+
+            <p>
+                Academic and programming projects completed
+                throughout my Computer Science studies.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
 
 
-    <!-- =====================================
-         FOOTER
-    ====================================== -->
+<!-- LEARNING & SKILLS -->
 
-    <footer>
+<section id="learning">
 
-        <p>© 2026 Eiza Nur Damia Marzani</p>
+    <h1 class="section-title">Learning & Skills</h1>
 
-        <p>Personal Portfolio | Universiti Teknologi Malaysia</p>
+    <p class="section-desc">
+        Technologies and subjects I am currently exploring
+    </p>
 
-        <p>Designed with 💗 and creativity</p>
+    <div class="skills-container">
 
-    </footer>
+        <div class="skill">C++ Programming</div>
+        <div class="skill">Computer System</div>
+        <div class="skill">Cloud Computing</div>
+        <div class="skill">Database</div>
+        <div class="skill">Data Analytics</div>
 
+    </div>
 
-    <!-- =====================================
-         DARK & LIGHT MODE JAVASCRIPT
-    ====================================== -->
-
-    <script>
-
-        const themeToggle = document.getElementById("theme-toggle");
-
-        const themeIcon = document.getElementById("theme-icon");
-
-        const themeLabel = document.getElementById("theme-label");
+</section>
 
 
-        // Apply selected theme
+<!-- CERTIFICATES -->
 
-        function applyTheme(theme) {
+<section id="certificates">
 
-            document.documentElement.setAttribute("data-theme", theme);
+    <h1 class="section-title">My Certificates</h1>
 
-            if (theme === "dark") {
+    <p class="section-desc">
+        My achievements and professional certifications
+    </p>
 
-                themeIcon.textContent = "☀️";
+    <div class="container">
 
-                themeLabel.textContent = "Light Mode";
+        <div class="card">
 
-                themeToggle.setAttribute(
-                    "aria-label",
-                    "Switch to light mode"
-                );
+            <span class="number">COMING SOON</span>
 
-            } else {
+            <h2>Certificates Coming Soon ✿</h2>
 
-                themeIcon.textContent = "🌙";
+            <p>
+                My certificates will be added here soon.
+                Stay tuned for future updates!
+            </p>
 
-                themeLabel.textContent = "Dark Mode";
+        </div>
 
-                themeToggle.setAttribute(
-                    "aria-label",
-                    "Switch to dark mode"
-                );
+    </div>
 
-            }
-
-        }
+</section>
 
 
-        // Load saved theme
+<!-- CONTACT -->
 
-        const savedTheme =
-            localStorage.getItem("portfolio-theme") || "light";
+<section id="contact">
 
-        applyTheme(savedTheme);
+    <h1 class="section-title">Connect With Me</h1>
+
+    <p class="section-desc">
+        Let's connect and share ideas!
+    </p>
+
+    <div class="contact-content">
+
+        <p>
+            Currently open to collaborations, internships,
+            and interesting conversations.
+            Feel free to reach out through my social platforms.
+        </p>
+
+        <div class="social-links">
+
+            <a href="mailto:eizanurdamia@graduate.com.my">
+                Email
+            </a>
+
+            <a href="https://www.linkedin.com/in/eiza-nur-damia-marzani-491257445"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+            <a href="https://github.com/eizandamia"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
 
 
-        // Toggle between light and dark mode
+<!-- FOOTER -->
 
-        themeToggle.addEventListener("click", function () {
+<footer>
 
-            const currentTheme =
-                document.documentElement.getAttribute("data-theme");
+    <p>© 2026 Eiza Nur Damia Marzani</p>
 
-            const newTheme =
-                currentTheme === "dark" ? "light" : "dark";
+    <p>Personal Portfolio | Universiti Teknologi Malaysia</p>
 
-            applyTheme(newTheme);
+    <p>Made with ♡ and creativity</p>
 
-            localStorage.setItem("portfolio-theme", newTheme);
+</footer>
 
-        });
 
-    </script>
+<!-- DARK / LIGHT MODE -->
+
+<script>
+
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const themeLabel = document.getElementById("theme-label");
+
+function applyTheme(theme) {
+
+    document.documentElement.setAttribute("data-theme", theme);
+
+    if (theme === "dark") {
+
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light Mode";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+
+    } else {
+
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark Mode";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+    }
+
+}
+
+const savedTheme =
+    localStorage.getItem("portfolio-theme") || "light";
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", function() {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+
+    localStorage.setItem("portfolio-theme", newTheme);
+
+});
+
+</script>
 
 </body>
 </html>
+
 
