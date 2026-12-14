@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Data Engineering Lifecycle Case Study by Eiza Nur Damia Marzani">
+
+    <title>Data Engineering Lifecycle | Eiza Nur Damia</title>
+
+    <style>
+        :root {
+            --navy: #071a35;
+            --navy2: #102d55;
+            --blue: #2864c8;
+            --sky: #8bd8ef;
+            --pale: #f6f8fc;
+            --lavender: #a99be8;
+            --mint: #83cdbb;
+            --ink: #142b4d;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--pale);
+            color: var(--ink);
+            line-height: 1.8;
+            background-image:
+                radial-gradient(circle at 20% 30%,
+                rgba(255,255,255,.5) 1px, transparent 2px);
+            background-size: 18px 18px;
+        }
+
+        header {
+            background: rgba(7,26,53,.96);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--sky);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--sky);
+        }
+
+        .hero {
+            padding: 100px 10%;
+            text-align: center;
+            color: white;
+            background:
+                radial-gradient(circle at 80% 20%,
+                rgba(56,189,248,.2), transparent 30%),
+                linear-gradient(135deg,
+                #071a35, #0b2b59, #124b86);
+        }
+
+        .hero .tag {
+            color: var(--sky);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: var(--sky);
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            color: #c3d5eb;
+            font-size: 15px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            background: linear-gradient(135deg,
+                #60c9f4, #3b82f6);
+            color: #061a35;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 999px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,.5);
+        }
+
+        section {
+            padding: 75px 10%;
+            scroll-margin-top: 80px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading small {
+            color: var(--blue);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .heading h2 {
+            color: var(--navy);
+            font-size: 34px;
+            margin: 8px 0;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        #overview {
+            background: white;
+        }
+
+        .content-card {
+            max-width: 950px;
+            margin: auto;
+            padding: 35px;
+            background: white;
+            border-radius: 22px;
+            border: 1px solid #dce9f8;
+            box-shadow: 0 15px 40px rgba(8,35,77,.08);
+        }
+
+        .content-card p {
+            color: #526782;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        #lifecycle {
+            background: #edf5ff;
+        }
+
+        .stage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .stage {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid #dce9f8;
+            box-shadow: 0 10px 30px rgba(8,35,77,.06);
+            transition: .3s;
+        }
+
+        .stage:hover {
+            transform: translateY(-5px);
+        }
+
+        .stage-number {
+            display: inline-block;
+            padding: 5px 13px;
+            background: #e8f1ff;
+            color: var(--blue);
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .stage h3 {
+            color: var(--navy2);
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .stage p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .stage:nth-child(2) {
+            border-top: 4px solid var(--lavender);
+        }
+
+        .stage:nth-child(3) {
+            border-top: 4px solid var(--mint);
+        }
+
+        .stage:nth-child(4) {
+            border-top: 4px solid #e9a58f;
+        }
+
+        .stage:nth-child(5) {
+            border-top: 4px solid var(--sky);
+            grid-column: 1 / -1;
+        }
+
+        #casestudy {
+            background: white;
+        }
+
+        .case-highlight {
+            max-width: 950px;
+            margin: auto;
+            padding: 35px;
+            background: linear-gradient(135deg,
+                #edf5ff, #f1edff);
+            border-radius: 22px;
+            border: 1px solid #dce9f8;
+        }
+
+        .case-highlight h3 {
+            color: var(--navy);
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .case-highlight p {
+            color: #526782;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .case-number {
+            font-size: clamp(35px, 6vw, 55px);
+            font-weight: 900;
+            color: var(--blue);
+            margin: 15px 0;
+        }
+
+        .comparison {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison th,
+        .comparison td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2eaf4;
+            font-size: 13px;
+        }
+
+        .comparison th {
+            background: var(--navy2);
+            color: white;
+        }
+
+        .comparison td {
+            color: #526782;
+        }
+
+        #undercurrents {
+            background: #f1f8ff;
+        }
+
+        .under-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .under-card {
+            background: white;
+            padding: 27px;
+            border-radius: 18px;
+            border: 1px solid #dce9f8;
+        }
+
+        .under-card h3 {
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .under-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .other-undercurrents {
+            max-width: 950px;
+            margin: 22px auto 0;
+            padding: 22px;
+            background: #e7f3ff;
+            border-radius: 16px;
+            text-align: center;
+            color: var(--navy2);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        #resources {
+            background: white;
+        }
+
+        .resource-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 35px;
+            text-align: center;
+            background: linear-gradient(135deg,
+                #0a2850, #124b86);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(8,35,77,.15);
+        }
+
+        .resource-card h2 {
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .resource-card p {
+            color: #c8ddf3;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .resource-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer {
+            background: #06162e;
+            color: #d6e7f8;
+            text-align: center;
+            padding: 27px;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: var(--sky);
+        }
+
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 11px;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .stage-grid,
+            .under-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stage:nth-child(5) {
+                grid-column: auto;
+            }
+
+            .content-card,
+            .case-highlight {
+                padding: 23px;
+            }
+
+            .comparison th,
+            .comparison td {
+                padding: 9px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">EN<span>.</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#lifecycle">Lifecycle</a>
+        <a href="#casestudy">Case Study</a>
+        <a href="#undercurrents">Undercurrents</a>
+        <a href="#resources">Resources</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <p class="tag">PROJECT 03 · ACADEMIC CASE STUDY</p>
+
+    <h1>
+        The Data Engineering<br>
+        <span>Lifecycle</span>
+    </h1>
+
+    <p>
+        Understanding the five stages of the Data Engineering
+        Lifecycle through a real-world Public Health England
+        COVID-19 data incident.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="#overview" class="btn">
+            Explore Case Study ↓
+        </a>
+
+        <a href="index.html" class="btn btn-outline">
+            Back to Portfolio
+        </a>
+
+    </div>
+
+</div>
+
+<!-- OVERVIEW -->
+
+<section id="overview">
+
+    <div class="heading">
+        <small>Introduction</small>
+        <h2>Project Overview</h2>
+        <p>Understanding the importance of data engineering</p>
+    </div>
+
+    <div class="content-card">
+
+        <p>
+            The Data Engineering Lifecycle describes the journey
+            of data from its initial generation to its final
+            delivery and use.
+        </p>
+
+        <p>
+            This project explores how data moves through
+            different stages, including generation, storage,
+            ingestion, transformation and serving.
+        </p>
+
+        <p>
+            Through the Public Health England case study,
+            this project demonstrates how technical limitations
+            in a data processing pipeline can affect data
+            accuracy, reliability and availability.
+        </p>
+
+        <p>
+            It also highlights the importance of Data Management,
+            DataOps, monitoring and data validation in building
+            reliable data systems.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- LIFECYCLE -->
+
+<section id="lifecycle">
+
+    <div class="heading">
+        <small>Core Concepts</small>
+        <h2>Five Stages of Data Engineering</h2>
+        <p>Understanding the complete data journey</p>
+    </div>
+
+    <div class="stage-grid">
+
+        <div class="stage">
+
+            <span class="stage-number">STAGE 01</span>
+
+            <h3>Data Generation</h3>
+
+            <p>
+                Data is initially created from different sources.
+                In this case study, public and private laboratories
+                generate COVID-19 test results.
+            </p>
+
+        </div>
+
+        <div class="stage">
+
+            <span class="stage-number">STAGE 02</span>
+
+            <h3>Data Storage</h3>
+
+            <p>
+                Generated data is stored in files or storage
+                systems. Raw CSV files are used to preserve
+                laboratory test records before further processing.
+            </p>
+
+        </div>
+
+        <div class="stage">
+
+            <span class="stage-number">STAGE 03</span>
+
+            <h3>Data Ingestion</h3>
+
+            <p>
+                Data is collected and transferred from its
+                original sources into the processing pipeline.
+                In this example, CSV files are automatically
+                fetched for processing.
+            </p>
+
+        </div>
+
+        <div class="stage">
+
+            <span class="stage-number">STAGE 04</span>
+
+            <h3>Data Transformation</h3>
+
+            <p>
+                Raw data is processed, cleaned and converted
+                into suitable formats. The case study highlights
+                the limitations of an older Excel XLS template.
+            </p>
+
+        </div>
+
+        <div class="stage">
+
+            <span class="stage-number">STAGE 05</span>
+
+            <h3>Data Serving</h3>
+
+            <p>
+                Processed data is delivered to users and
+                applications. Dashboards, reports and tracing
+                systems depend on accurate and complete data
+                to support decision-making.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CASE STUDY -->
+
+<section id="casestudy">
+
+    <div class="heading">
+        <small>Real-World Application</small>
+        <h2>Public Health England Case Study</h2>
+        <p>COVID-19 data reporting incident in 2020</p>
+    </div>
+
+    <div class="case-highlight">
+
+        <h3>Missing COVID-19 Positive Cases</h3>
+
+        <p>
+            The case study examines a data processing incident
+            involving Public Health England, where positive
+            COVID-19 cases were missing from reported data
+            between 25 September and 2 October 2020.
+        </p>
+
+        <div class="case-number">15,841</div>
+
+        <p>
+            Reported missing positive COVID-19 cases highlighted
+            the importance of reliable data processing and
+            proper validation throughout the data pipeline.
+        </p>
+
+        <h3>What Went Wrong?</h3>
+
+        <p>
+            Incoming CSV records were loaded into an older
+            Microsoft Excel XLS template.
+        </p>
+
+        <p>
+            The legacy XLS format had a maximum worksheet
+            capacity of 65,536 rows. Because each case used
+            multiple rows, each sheet could hold approximately
+            1,400 cases.
+        </p>
+
+        <p>
+            When the row limit was exceeded, records beyond
+            row 65,536 were silently dropped without
+            appropriate warnings or error notifications.
+        </p>
+
+        <table class="comparison">
+
+            <tr>
+                <th>Aspect</th>
+                <th>Before</th>
+                <th>After / Issue</th>
+            </tr>
+
+            <tr>
+                <td>File Format</td>
+                <td>Plain-text CSV</td>
+                <td>Legacy Excel XLS</td>
+            </tr>
+
+            <tr>
+                <td>Row Capacity</td>
+                <td>Not limited by the XLS worksheet cap</td>
+                <td>65,536 rows per worksheet</td>
+            </tr>
+
+            <tr>
+                <td>Overflow</td>
+                <td>Complete dataset available</td>
+                <td>Additional rows silently dropped</td>
+            </tr>
+
+            <tr>
+                <td>Error Notification</td>
+                <td>Batch fetch completed normally</td>
+                <td>No warnings or alerts triggered</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- UNDERCURRENTS -->
+
+<section id="undercurrents">
+
+    <div class="heading">
+        <small>Important Considerations</small>
+        <h2>Key Undercurrents</h2>
+        <p>Practices that support a reliable data pipeline</p>
+    </div>
+
+    <div class="under-grid">
+
+        <div class="under-card">
+
+            <h3>01. Data Management</h3>
+
+            <p>
+                Data Management ensures that records remain
+                accurate and consistent throughout every
+                stage of the pipeline.
+            </p>
+
+            <p>
+                Record counts should be validated by comparing
+                the number of input CSV records with the
+                resulting output rows.
+            </p>
+
+        </div>
+
+        <div class="under-card">
+
+            <h3>02. DataOps</h3>
+
+            <p>
+                DataOps focuses on continuous monitoring,
+                operational reliability and automated
+                error detection.
+            </p>
+
+            <p>
+                Alerts should be triggered immediately
+                whenever a mismatch or unexpected data loss
+                is detected.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="other-undercurrents">
+
+        Other Important Undercurrents:
+
+        <p>
+            Security · Data Architecture · Orchestration ·
+            Software Engineering
+        </p>
+
+    </div>
+
+</section>
+
+<!-- RESOURCES -->
+
+<section id="resources">
+
+    <div class="heading">
+        <small>Project Materials</small>
+        <h2>Presentation & Resources</h2>
+        <p>Explore the original assignment and presentation</p>
+    </div>
+
+    <div class="resource-card">
+
+        <h2>Explore My Project</h2>
+
+        <p>
+            View the original academic PDF and watch
+            the project presentation for more information
+            about the Data Engineering Lifecycle.
+        </p>
+
+        <div class="resource-buttons">
+
+            <a href="data-engineering-lifecycle.pdf"
+               class="btn"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                View Assignment PDF ↗
+
+            </a>
+
+            <a href="https://docs.google.com/videos/d/1MMyXG5Q2KVPPqXV0WVPbvzUpQtwlaehKuj8VSzWaa3w/play?usp=sharing"
+               class="btn btn-outline"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Watch Presentation ▶
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 <span>Eiza Nur Damia Marzani</span>.
+        All rights reserved.
+    </p>
+
+    <p>
+        Project 03 | Data Engineering Lifecycle
+    </p>
+
+    <p>
+        Universiti Teknologi Malaysia
+    </p>
+
+</footer>
+
+</body>
+</html>
