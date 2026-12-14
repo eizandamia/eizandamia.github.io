@@ -1,11 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eiza Nur Damia | Portfolio</title>
+
+    <meta name="description" content="Eiza Nur Damia Marzani - Computer Science (Data Engineering) Student Portfolio">
+
+    <title>Eiza Nur Damia | Personal Portfolio</title>
+
+    <script>
+        // Apply saved theme before page rendering
+        (function () {
+            const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        })();
+    </script>
 
     <style>
+
+        /* =====================================
+           1. GLOBAL SETTINGS & COLOUR PALETTE
+        ===================================== */
+
         * {
             margin: 0;
             padding: 0;
@@ -13,52 +30,164 @@
             scroll-behavior: smooth;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #eff6ff;
-            color: #172b4d;
+        :root {
+            color-scheme: light;
+
+            --bg: #f7f8fd;
+            --surface: #ffffff;
+            --surface-alt: #edf2ff;
+
+            --text: #293653;
+            --muted: #71809b;
+            --heading: #344b7a;
+            --primary: #5876c8;
+
+            --border: #dce4f5;
+            --shadow: 0 10px 30px rgba(67, 85, 140, 0.10);
+
+            --blue: #dce8ff;
+            --purple: #e9ddff;
+            --pink: #ffe2ed;
+            --mint: #ddf3e9;
+            --yellow: #fff0d4;
         }
 
-        /* NAVIGATION */
+        /* DARK MODE */
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+
+            --bg: #191d2e;
+            --surface: #242a40;
+            --surface-alt: #303751;
+
+            --text: #e8eaf5;
+            --muted: #b0b9d0;
+            --heading: #d7dfff;
+            --primary: #a4b9ff;
+
+            --border: #414b69;
+            --shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+            --blue: #293b60;
+            --purple: #44355f;
+            --pink: #54374c;
+            --mint: #294c43;
+            --yellow: #594a35;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.35s, color 0.35s;
+        }
+
+        a {
+            transition: 0.3s ease;
+        }
+
+        /* =====================================
+           2. NAVIGATION BAR
+        ===================================== */
+
         header {
-            background: #082b66;
-            padding: 20px 8%;
+            background: var(--surface);
+            padding: 18px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
+
             position: sticky;
             top: 0;
             z-index: 100;
+
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(40,60,110,0.08);
         }
 
         .logo {
-            color: white;
+            color: var(--heading);
             font-size: 28px;
-            font-weight: bold;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
         }
 
         nav a {
-            color: white;
+            color: var(--text);
             text-decoration: none;
-            margin-left: 20px;
-            font-size: 14px;
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 700;
         }
 
         nav a:hover {
-            color: #93c5fd;
+            color: var(--primary);
         }
 
-        /* PROFILE */
+        /* THEME BUTTON */
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 10px 15px;
+
+            border: 1px solid var(--border);
+            border-radius: 30px;
+
+            background: var(--surface-alt);
+            color: var(--text);
+
+            font-size: 13px;
+            font-weight: bold;
+
+            cursor: pointer;
+            white-space: nowrap;
+
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* =====================================
+           3. HERO / PROFILE SECTION
+        ===================================== */
+
         .hero {
             min-height: 90vh;
             padding: 80px 10%;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 40px;
+            gap: 50px;
+
             background: linear-gradient(
-                135deg, #bfdbfe, #60a5fa, #eff6ff
+                125deg,
+                #dce8ff 0%,
+                #e9ddff 50%,
+                #ffe2ed 100%
+            );
+        }
+
+        [data-theme="dark"] .hero {
+            background: linear-gradient(
+                125deg,
+                #263653 0%,
+                #3d3155 50%,
+                #503447 100%
             );
         }
 
@@ -66,120 +195,201 @@
             max-width: 650px;
         }
 
+        .subtitle {
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #5876c8;
+        }
+
         .hero h1 {
-            font-size: 45px;
-            color: #082b66;
-            margin: 15px 0;
+            font-size: 52px;
+            line-height: 1.2;
+            color: #344b7a;
+            margin: 20px 0;
         }
 
         .hero h1 span {
-            color: #1d4ed8;
+            background: linear-gradient(
+                90deg,
+                #5876c8,
+                #a078cf,
+                #d77f9f
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        [data-theme="dark"] .hero h1,
+        [data-theme="dark"] .hero h2,
+        [data-theme="dark"] .hero .subtitle {
+            color: #e2e8ff;
+        }
+
+        [data-theme="dark"] .hero h1 span {
+            background: linear-gradient(
+                90deg,
+                #a9c2ff,
+                #d4aaff,
+                #ffb6d0
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero h2 {
-            font-size: 20px;
+            font-size: 21px;
             margin-bottom: 20px;
-            color: #1e3a8a;
+            color: #586c9b;
         }
 
         .hero p {
-            line-height: 1.8;
-            color: #334e75;
+            line-height: 1.9;
+            color: #526484;
         }
 
-        .subtitle {
-            font-weight: bold;
-            letter-spacing: 2px;
-            color: #1d4ed8 !important;
+        [data-theme="dark"] .hero p {
+            color: #d4d9eb;
         }
 
         .btn {
             display: inline-block;
-            margin-top: 25px;
-            padding: 13px 25px;
-            background: #082b66;
+            margin-top: 28px;
+            padding: 14px 28px;
+
+            background: linear-gradient(120deg, #5876c8, #9276cf);
             color: white;
+
             text-decoration: none;
-            border-radius: 8px;
+            border-radius: 30px;
+            font-weight: bold;
+
+            box-shadow: 0 5px 15px rgba(88,118,200,0.2);
         }
 
         .btn:hover {
-            background: #2563eb;
+            background: linear-gradient(120deg, #7869cf, #d17da5);
+            transform: translateY(-4px);
         }
 
-        /* PROFILE IMAGE */
+        /* PROFILE IMAGE CARD */
+
         .profile-box {
             background: white;
-            padding: 20px;
-            border-radius: 20px;
+            padding: 22px;
+            border-radius: 22px;
+
             text-align: center;
             min-width: 280px;
-            box-shadow: 0 8px 25px #082b6630;
+
+            border: 1px solid #ffffff;
+            box-shadow: 0 15px 40px rgba(67,85,140,0.15);
+
+            transition: 0.3s;
+        }
+
+        [data-theme="dark"] .profile-box {
+            background: var(--surface);
+            border-color: var(--border);
+        }
+
+        .profile-box:hover {
+            transform: translateY(-8px);
         }
 
         .profile-img {
             width: 230px;
             height: 280px;
             object-fit: cover;
-            border-radius: 15px;
-            margin-bottom: 15px;
+            border-radius: 17px;
+            margin-bottom: 18px;
         }
 
         .profile-box h2 {
-            color: #082b66;
+            color: #344b7a;
             font-size: 19px;
             margin-bottom: 10px;
+        }
+
+        [data-theme="dark"] .profile-box h2 {
+            color: var(--heading);
         }
 
         .profile-box p {
             color: #64748b;
             font-size: 13px;
+            line-height: 1.8;
         }
 
-        /* GENERAL SECTIONS */
+        /* =====================================
+           4. GENERAL SECTION SETTINGS
+        ===================================== */
+
         section:not(.hero) {
-            padding: 80px 10%;
+            padding: 85px 10%;
             text-align: center;
             scroll-margin-top: 80px;
         }
 
         .section-title {
-            font-size: 35px;
-            color: #082b66;
+            font-size: 36px;
+            color: var(--heading);
             margin-bottom: 15px;
         }
 
         .section-desc {
-            color: #64748b;
-            margin-bottom: 40px;
+            color: var(--muted);
+            margin-bottom: 45px;
             line-height: 1.8;
         }
 
         #about {
-            background: white;
+            background: var(--surface);
         }
 
         #education {
-            background: #eff6ff;
+            background: var(--bg);
         }
 
         #projects {
-            background: #dbeafe;
+            background: var(--blue);
         }
 
         #learning {
-            background: white;
+            background: var(--surface);
         }
 
         #certificates {
-            background: #eff6ff;
+            background: var(--purple);
         }
 
         #contact {
-            background: #dbeafe;
+            background: var(--pink);
         }
 
-        /* CARDS */
+        /* =====================================
+           5. ABOUT ME
+        ===================================== */
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        /* =====================================
+           6. EDUCATION & PROJECT CARDS
+        ===================================== */
+
         .container {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -187,82 +397,113 @@
         }
 
         .card {
-            background: white;
+            background: var(--surface);
             padding: 30px;
-            border-radius: 15px;
-            border: 2px solid #93c5fd;
-            box-shadow: 0 5px 20px #082b6615;
+
+            border-radius: 20px;
+            border: 1px solid var(--border);
+
+            box-shadow: var(--shadow);
+
             text-align: left;
             transition: 0.3s;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px #2563eb30;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(80,90,150,0.15);
+        }
+
+        /* DIFFERENT COLOUR ACCENTS */
+
+        .card:nth-child(4n+1) {
+            border-top: 5px solid #8aa8e8;
+        }
+
+        .card:nth-child(4n+2) {
+            border-top: 5px solid #b69be6;
+        }
+
+        .card:nth-child(4n+3) {
+            border-top: 5px solid #e5a3bc;
+        }
+
+        .card:nth-child(4n+4) {
+            border-top: 5px solid #88c8ae;
         }
 
         .card h2 {
-            color: #1d4ed8;
+            color: var(--heading);
             margin-bottom: 15px;
+            font-size: 21px;
         }
 
         .card h3 {
-            color: #082b66;
-            margin-bottom: 10px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 16px;
         }
 
         .card p {
-            color: #64748b;
+            color: var(--muted);
             line-height: 1.8;
+            font-size: 14px;
         }
+
+        .number {
+            display: inline-block;
+
+            background: linear-gradient(120deg, #5876c8, #a17bcf);
+            color: white;
+
+            padding: 8px 16px;
+            border-radius: 30px;
+
+            margin-bottom: 18px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* =====================================
+           7. PROJECT POSTERS & LINKS
+        ===================================== */
 
         .project-poster {
             width: 100%;
             height: 230px;
+
             object-fit: contain;
-            background: #eff6ff;
-            border-radius: 10px;
+            background: var(--surface-alt);
+
+            border-radius: 13px;
             margin-bottom: 20px;
         }
 
         .project-link {
             display: inline-block;
             margin-top: 20px;
-            padding: 11px 20px;
-            background: #082b66;
+            padding: 12px 22px;
+
+            background: linear-gradient(120deg, #5876c8, #9276cf);
             color: white;
+
             text-decoration: none;
-            border-radius: 8px;
+            border-radius: 30px;
+
+            font-size: 13px;
             font-weight: bold;
-            transition: 0.3s;
         }
 
         .project-link:hover {
-            background: #2563eb;
+            background: linear-gradient(120deg, #7869cf, #d17da5);
+            transform: translateY(-3px);
         }
 
-        .number {
-            display: inline-block;
-            background: #1d4ed8;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
+        /* =====================================
+           8. LEARNING & SKILLS
+        ===================================== */
 
-        /* ABOUT ME */
-        .about-content {
-            max-width: 850px;
-            margin: auto;
-        }
-
-        .about-content p {
-            color: #64748b;
-            line-height: 2;
-            font-size: 16px;
-        }
-
-        /* LEARNING */
         .skills-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -270,29 +511,52 @@
         }
 
         .skill {
-            background: #eff6ff;
+            background: var(--blue);
+            color: #405b91;
+
             padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #93c5fd;
+            border-radius: 18px;
+
+            border: 1px solid #c6d7fa;
+
             font-weight: bold;
-            color: #1d4ed8;
             transition: 0.3s;
         }
 
-        .skill:hover {
-            background: #bfdbfe;
-            transform: translateY(-5px);
+        .skill:nth-child(3n+2) {
+            background: var(--purple);
+            color: #765b9c;
+            border-color: #dfcef8;
         }
 
-        /* CONTACT */
+        .skill:nth-child(3n+3) {
+            background: var(--mint);
+            color: #477765;
+            border-color: #c6e8d7;
+        }
+
+        [data-theme="dark"] .skill {
+            color: #e1e8ff;
+            border-color: var(--border);
+        }
+
+        .skill:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow);
+        }
+
+        /* =====================================
+           9. CONTACT
+        ===================================== */
+
         .contact-content {
             max-width: 700px;
             margin: auto;
         }
 
         .contact-content p {
-            color: #475569;
-            line-height: 1.8;
+            color: var(--muted);
+            line-height: 1.9;
             margin-bottom: 30px;
         }
 
@@ -305,42 +569,74 @@
 
         .social-links a {
             display: inline-block;
-            padding: 13px 22px;
-            background: #082b66;
+            padding: 13px 25px;
+
+            background: linear-gradient(120deg, #5876c8, #9276cf);
             color: white;
+
             text-decoration: none;
-            border-radius: 8px;
+            border-radius: 30px;
             font-weight: bold;
-            transition: 0.3s;
+            font-size: 14px;
         }
 
         .social-links a:hover {
-            background: #2563eb;
+            background: linear-gradient(120deg, #7869cf, #d17da5);
             transform: translateY(-4px);
         }
 
-        /* FOOTER */
+        /* =====================================
+           10. FOOTER
+        ===================================== */
+
         footer {
-            background: #082b66;
-            color: white;
+            background: var(--surface);
+            color: var(--muted);
+
             text-align: center;
-            padding: 25px;
+            padding: 30px 15px;
+
             line-height: 2;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
         }
 
-        /* RESPONSIVE */
+        /* =====================================
+           11. RESPONSIVE DESIGN
+        ===================================== */
+
+        @media (max-width: 1000px) {
+
+            header {
+                padding: 18px 4%;
+                flex-wrap: wrap;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 70px 6%;
+            }
+        }
+
         @media (max-width: 768px) {
 
             header {
                 flex-direction: column;
-                gap: 15px;
+                gap: 18px;
             }
 
             nav {
                 display: flex;
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 12px;
+                gap: 15px;
             }
 
             nav a {
@@ -350,10 +646,20 @@
             .hero {
                 flex-direction: column;
                 text-align: center;
+                padding: 65px 7%;
             }
 
             .hero h1 {
-                font-size: 34px;
+                font-size: 38px;
+            }
+
+            .hero h2 {
+                font-size: 18px;
+            }
+
+            .profile-box {
+                width: 100%;
+                max-width: 330px;
             }
 
             .container {
@@ -363,11 +669,57 @@
             .skills-container {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            section:not(.hero) {
+                padding: 65px 7%;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
         }
 
         @media (max-width: 480px) {
+
             .skills-container {
                 grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 33px;
+            }
+
+            .theme-toggle {
+                font-size: 12px;
+            }
+
+            .profile-img {
+                width: 200px;
+                height: 250px;
+            }
+
+            .card {
+                padding: 23px;
+            }
+        }
+
+        /* =====================================
+           12. ACCESSIBILITY
+        ===================================== */
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
             }
         }
 
@@ -376,8 +728,12 @@
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
     <header>
+
         <div class="logo">EN.</div>
 
         <nav>
@@ -389,10 +745,24 @@
             <a href="#certificates">Certificates</a>
             <a href="#contact">Contact</a>
         </nav>
+
+        <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+        >
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">Dark Mode</span>
+        </button>
+
     </header>
 
 
-    <!-- PROFILE -->
+    <!-- =====================================
+         PROFILE / HERO
+    ====================================== -->
+
     <section class="hero" id="profile">
 
         <div class="hero-content">
@@ -413,15 +783,18 @@
                 Always curious, always learning.
             </p>
 
-            <a href="#about" class="btn">Explore More</a>
+            <a href="#about" class="btn">Explore More ✨</a>
 
         </div>
 
+
         <div class="profile-box">
 
-            <img src="IMG_2038.jpeg"
-                 alt="Eiza Nur Damia"
-                 class="profile-img">
+            <img
+                src="IMG_2038.jpeg"
+                alt="Eiza Nur Damia"
+                class="profile-img"
+            >
 
             <h2>Eiza Nur Damia Marzani</h2>
 
@@ -433,13 +806,16 @@
     </section>
 
 
-    <!-- ABOUT ME -->
+    <!-- =====================================
+         ABOUT ME
+    ====================================== -->
+
     <section id="about">
 
         <h1 class="section-title">About Me</h1>
 
         <p class="section-desc">
-            Get to know me better
+            Get to know me better ✨
         </p>
 
         <div class="about-content">
@@ -475,75 +851,87 @@
     </section>
 
 
+    <!-- =====================================
+         EDUCATION
+    ====================================== -->
 
-<!-- EDUCATION -->
-<section id="education">
+    <section id="education">
 
-    <h1 class="section-title">My Education</h1>
+        <h1 class="section-title">My Education</h1>
 
-    <p class="section-desc">
-        My academic journey and educational background
-    </p>
+        <p class="section-desc">
+            My academic journey and educational background
+        </p>
 
-    <div class="container">
+        <div class="container">
 
-        <!-- UTM -->
-        <div class="card">
-            <span class="number">2026 - PRESENT</span>
+            <!-- UTM -->
 
-            <h2>Universiti Teknologi Malaysia (UTM)</h2>
+            <div class="card">
 
-            <h3>
-                Bachelor of Computer Science
-                (Data Engineering)
-            </h3>
+                <span class="number">2026 - PRESENT</span>
 
-            <p>
-                Currently pursuing my degree in Computer Science
-                specialising in Data Engineering at Universiti
-                Teknologi Malaysia (UTM).
-            </p>
+                <h2>Universiti Teknologi Malaysia (UTM)</h2>
+
+                <h3>
+                    Bachelor of Computer Science
+                    (Data Engineering)
+                </h3>
+
+                <p>
+                    Currently pursuing my degree in Computer Science
+                    specialising in Data Engineering at Universiti
+                    Teknologi Malaysia (UTM).
+                </p>
+
+            </div>
+
+
+            <!-- UiTM -->
+
+            <div class="card">
+
+                <span class="number">2025 - 2026</span>
+
+                <h2>Universiti Teknologi MARA (UiTM)</h2>
+
+                <h3>Foundation in Science</h3>
+
+                <p>
+                    Completed pre-university studies in Foundation
+                    in Science, building a strong academic foundation
+                    in scientific and analytical subjects.
+                </p>
+
+            </div>
+
+
+            <!-- MRSM -->
+
+            <div class="card">
+
+                <span class="number">2023 - 2024</span>
+
+                <h2>MRSM ATM Bera</h2>
+
+                <h3>Secondary Education</h3>
+
+                <p>
+                    Completed secondary school education at
+                    Maktab Rendah Sains MARA ATM Bera.
+                </p>
+
+            </div>
 
         </div>
 
-        <!-- UiTM -->
-        <div class="card">
-            <span class="number">2025 - 2026</span>
-
-            <h2>Universiti Teknologi MARA (UiTM)</h2>
-
-            <h3>Foundation in Science</h3>
-
-            <p>
-                Completed pre-university studies in Foundation
-                in Science, building a strong academic foundation
-                in scientific and analytical subjects.
-            </p>
-
-        </div>
-
-        <!-- MRSM -->
-        <div class="card">
-            <span class="number">2023 - 2024</span>
-
-            <h2>MRSM ATM Bera</h2>
-
-            <h3>Secondary Education</h3>
-
-            <p>
-                Completed secondary school education at
-                Maktab Rendah Sains MARA ATM Bera.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
+    </section>
 
 
+    <!-- =====================================
+         PROJECTS & ACTIVITIES
+    ====================================== -->
 
-    <!-- PROJECTS & ACTIVITIES -->
     <section id="projects">
 
         <h1 class="section-title">Projects & Activities</h1>
@@ -554,48 +942,68 @@
 
         <div class="container">
 
+            <!-- INDUSTRY TALK 1 -->
+
             <div class="card">
 
                 <span class="number">01</span>
 
-                <img src="creative-thinking-poster.png"
-                     alt="Industry Talk: Creative Thinking poster"
-                     class="project-poster">
+                <img
+                    src="creative-thinking-poster.png"
+                    alt="Industry Talk 1: Creative Thinking poster"
+                    class="project-poster"
+                >
 
                 <h2>Industry Talk 1: Creative Thinking</h2>
 
                 <p>
-                    An insightful talk exploring how creative thinking inspires fresh ideas
-                    and innovative approaches to everyday challenges.
+                    An insightful talk exploring how creative thinking
+                    inspires fresh ideas and innovative approaches
+                    to everyday challenges.
                 </p>
 
-                <a href="industry-talk-creative-thinking.html" class="project-link">
+                <a
+                    href="industry-talk-creative-thinking.html"
+                    class="project-link"
+                >
                     View Project
                 </a>
 
             </div>
+
+
+            <!-- INDUSTRY TALK 2 -->
 
             <div class="card">
 
                 <span class="number">02</span>
 
-                <img src="industry-talk-2-ortech-poster.jpg"
-                     alt="Industry Talk 2: Case Study ORTECH poster"
-                     class="project-poster">
+                <img
+                    src="industry-talk-2-ortech-poster.jpg"
+                    alt="Industry Talk 2: Case Study ORTECH poster"
+                    class="project-poster"
+                >
 
                 <h2>Industry Talk 2: Case Study ORTECH</h2>
 
                 <p>
-                    An insightful industry session introducing an ORTECH case study
-                    and the role of Analytics Engineering through a professional
-                    industry perspective.
+                    An insightful industry session introducing an
+                    ORTECH case study and the role of Analytics
+                    Engineering through a professional industry
+                    perspective.
                 </p>
 
-                <a href="industry-talk-2-ortech.html" class="project-link">
+                <a
+                    href="industry-talk-2-ortech.html"
+                    class="project-link"
+                >
                     View Project
                 </a>
 
             </div>
+
+
+            <!-- ACADEMIC PROJECTS -->
 
             <div class="card">
 
@@ -615,7 +1023,10 @@
     </section>
 
 
-    <!-- LEARNING -->
+    <!-- =====================================
+         LEARNING & SKILLS
+    ====================================== -->
+
     <section id="learning">
 
         <h1 class="section-title">Learning & Skills</h1>
@@ -641,32 +1052,42 @@
     </section>
 
 
-   <!-- CERTIFICATES -->
-<section id="certificates">
+    <!-- =====================================
+         CERTIFICATES
+    ====================================== -->
 
-    <h1 class="section-title">My Certificates</h1>
+    <section id="certificates">
 
-    <p class="section-desc">
-        My achievements and professional certifications.
-    </p>
+        <h1 class="section-title">My Certificates</h1>
 
-    <div class="container">
+        <p class="section-desc">
+            My achievements and professional certifications.
+        </p>
 
-        <div class="card">
-            <h2>Certificates Coming Soon</h2>
+        <div class="container">
 
-            <p>
-                My certificates will be added here soon.
-                Stay tuned for future updates!
-            </p>
+            <div class="card">
+
+                <span class="number">COMING SOON</span>
+
+                <h2>Certificates Coming Soon ✨</h2>
+
+                <p>
+                    My certificates will be added here soon.
+                    Stay tuned for future updates!
+                </p>
+
+            </div>
+
         </div>
 
-    </div>
-
-</section>
+    </section>
 
 
-    <!-- CONTACT -->
+    <!-- =====================================
+         CONTACT
+    ====================================== -->
+
     <section id="contact">
 
         <h1 class="section-title">Connect With Me</h1>
@@ -689,13 +1110,19 @@
                     Email
                 </a>
 
-                <a href="https://www.linkedin.com/in/eiza-nur-damia-marzani-491257445"
-                   target="_blank">
+                <a
+                    href="https://www.linkedin.com/in/eiza-nur-damia-marzani-491257445"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     LinkedIn
                 </a>
 
-                <a href="https://github.com/eizandamia"
-                   target="_blank">
+                <a
+                    href="https://github.com/eizandamia"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     GitHub
                 </a>
 
@@ -706,14 +1133,93 @@
     </section>
 
 
-    <!-- FOOTER -->
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
     <footer>
 
         <p>© 2026 Eiza Nur Damia Marzani</p>
 
         <p>Personal Portfolio | Universiti Teknologi Malaysia</p>
 
+        <p>Designed with 💗 and creativity</p>
+
     </footer>
+
+
+    <!-- =====================================
+         DARK & LIGHT MODE JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+        const themeToggle = document.getElementById("theme-toggle");
+
+        const themeIcon = document.getElementById("theme-icon");
+
+        const themeLabel = document.getElementById("theme-label");
+
+
+        // Apply selected theme
+
+        function applyTheme(theme) {
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            if (theme === "dark") {
+
+                themeIcon.textContent = "☀️";
+
+                themeLabel.textContent = "Light Mode";
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    "Switch to light mode"
+                );
+
+            } else {
+
+                themeIcon.textContent = "🌙";
+
+                themeLabel.textContent = "Dark Mode";
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    "Switch to dark mode"
+                );
+
+            }
+
+        }
+
+
+        // Load saved theme
+
+        const savedTheme =
+            localStorage.getItem("portfolio-theme") || "light";
+
+        applyTheme(savedTheme);
+
+
+        // Toggle between light and dark mode
+
+        themeToggle.addEventListener("click", function () {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(newTheme);
+
+            localStorage.setItem("portfolio-theme", newTheme);
+
+        });
+
+    </script>
 
 </body>
 </html>
+
