@@ -1,10 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eiza Nur Damia Marzani | Portfolio</title>
+    <title>Eiza Nur Damia | Portfolio</title>
 
     <style>
         * {
@@ -59,15 +60,12 @@
             align-items: center;
             gap: 40px;
             background: linear-gradient(
-                135deg,
-                #bfdbfe,
-                #60a5fa,
-                #eff6ff
+                135deg, #bfdbfe, #60a5fa, #eff6ff
             );
         }
 
         .hero-content {
-            max-width: 600px;
+            max-width: 650px;
         }
 
         .hero h1 {
@@ -111,27 +109,22 @@
             background: #2563eb;
         }
 
+        /* PROFILE IMAGE */
         .profile-box {
             background: white;
-            padding: 40px 30px;
+            padding: 20px;
             border-radius: 20px;
             text-align: center;
-            min-width: 260px;
+            min-width: 280px;
             box-shadow: 0 8px 25px #082b6630;
         }
 
-        .profile-circle {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, #60a5fa, #082b66);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: auto auto 20px;
-            font-size: 35px;
-            font-weight: bold;
+        .profile-img {
+            width: 230px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
         }
 
         .profile-box h2 {
@@ -145,7 +138,7 @@
             font-size: 13px;
         }
 
-        /* SECTIONS */
+        /* GENERAL SECTIONS */
         section:not(.hero) {
             padding: 80px 10%;
             text-align: center;
@@ -161,18 +154,31 @@
         .section-desc {
             color: #64748b;
             margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        #about {
+            background: white;
         }
 
         #education {
-            background: #ffffff;
+            background: #eff6ff;
         }
 
         #projects {
             background: #dbeafe;
         }
 
+        #learning {
+            background: white;
+        }
+
         #certificates {
             background: #eff6ff;
+        }
+
+        #contact {
+            background: #dbeafe;
         }
 
         /* CARDS */
@@ -221,6 +227,75 @@
             margin-bottom: 15px;
         }
 
+        /* ABOUT ME */
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about-content p {
+            color: #64748b;
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        /* LEARNING */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill {
+            background: #eff6ff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #93c5fd;
+            font-weight: bold;
+            color: #1d4ed8;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background: #bfdbfe;
+            transform: translateY(-5px);
+        }
+
+        /* CONTACT */
+        .contact-content {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact-content p {
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            padding: 13px 22px;
+            background: #082b66;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #2563eb;
+            transform: translateY(-4px);
+        }
+
         /* FOOTER */
         footer {
             background: #082b66;
@@ -232,6 +307,7 @@
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
+
             header {
                 flex-direction: column;
                 gap: 15px;
@@ -260,7 +336,18 @@
             .container {
                 grid-template-columns: 1fr;
             }
+
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
+
+        @media (max-width: 480px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
     </style>
 </head>
 
@@ -272,11 +359,15 @@
 
         <nav>
             <a href="#profile">Profile</a>
+            <a href="#about">About Me</a>
             <a href="#education">Education</a>
-            <a href="#projects">Projects & Activities</a>
+            <a href="#projects">Projects</a>
+            <a href="#learning">Learning</a>
             <a href="#certificates">Certificates</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
+
 
     <!-- PROFILE -->
     <section class="hero" id="profile">
@@ -287,25 +378,27 @@
 
             <h1>
                 Hi, I'm <br>
-                <span>Eiza Nur Damia Marzani</span>
+                <span>Eiza Nur Damia</span>
             </h1>
 
             <h2>Computer Science (Data Engineering) Student</h2>
 
             <p>
-                I am currently studying Computer Science
-                (Data Engineering) at Universiti Teknologi Malaysia (UTM).
-                I am passionate about technology, programming
-                and learning new skills.
+                A Computer Science student specializing in Data
+                Engineering, exploring the world of technology,
+                data and building innovative solutions.
+                Always curious, always learning.
             </p>
 
-            <a href="#education" class="btn">Explore More</a>
+            <a href="#about" class="btn">Explore More</a>
 
         </div>
 
         <div class="profile-box">
 
-            <div class="profile-circle">EN</div>
+            <img src="profile.jpg"
+                 alt="Eiza Nur Damia"
+                 class="profile-img">
 
             <h2>Eiza Nur Damia Marzani</h2>
 
@@ -315,6 +408,49 @@
         </div>
 
     </section>
+
+
+    <!-- ABOUT ME -->
+    <section id="about">
+
+        <h1 class="section-title">About Me</h1>
+
+        <p class="section-desc">
+            Get to know me better
+        </p>
+
+        <div class="about-content">
+
+            <p>
+                Hi, I'm Eiza Nur Damia. I am currently a
+                Computer Science student specializing in
+                Data Engineering at Universiti Teknologi
+                Malaysia (UTM).
+            </p>
+
+            <br>
+
+            <p>
+                I am passionate about exploring how technology
+                and data can shape the world around us. As a
+                Data Engineering student, I enjoy learning how
+                to transform raw data into meaningful insights
+                and build solutions that make a difference.
+            </p>
+
+            <br>
+
+            <p>
+                I believe in continuous learning, exploring
+                new ideas and improving my technical skills.
+                I am always curious about new technologies
+                and the opportunities they bring.
+            </p>
+
+        </div>
+
+    </section>
+
 
     <!-- EDUCATION -->
     <section id="education">
@@ -343,6 +479,7 @@
         </div>
 
     </section>
+
 
     <!-- PROJECTS & ACTIVITIES -->
     <section id="projects">
@@ -400,6 +537,33 @@
 
     </section>
 
+
+    <!-- LEARNING -->
+    <section id="learning">
+
+        <h1 class="section-title">Learning & Skills</h1>
+
+        <p class="section-desc">
+            Technologies and subjects I am currently exploring
+        </p>
+
+        <div class="skills-container">
+
+            <div class="skill">C++ Programming</div>
+
+            <div class="skill">Computer System</div>
+
+            <div class="skill">Cloud Computing</div>
+
+            <div class="skill">Database</div>
+
+            <div class="skill">Data Analytics</div>
+
+        </div>
+
+    </section>
+
+
     <!-- CERTIFICATES -->
     <section id="certificates">
 
@@ -433,11 +597,58 @@
 
     </section>
 
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+        <h1 class="section-title">Connect With Me</h1>
+
+        <p class="section-desc">
+            Let's connect and share ideas!
+        </p>
+
+        <div class="contact-content">
+
+            <p>
+                Currently open to collaborations, internships,
+                and interesting conversations.
+                Feel free to reach out through my social platforms.
+            </p>
+
+            <div class="social-links">
+
+                <a href="mailto:your-email@example.com">
+                    Email
+                </a>
+
+                <a href="https://www.linkedin.com/in/your-profile"
+                   target="_blank">
+                    LinkedIn
+                </a>
+
+                <a href="https://github.com/your-username"
+                   target="_blank">
+                    GitHub
+                </a>
+
+                <a href="https://www.instagram.com/your-username"
+                   target="_blank">
+                    Instagram
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
     <!-- FOOTER -->
     <footer>
 
         <p>© 2026 Eiza Nur Damia Marzani</p>
-        <p>Personal Portfolio | UTM</p>
+
+        <p>Personal Portfolio | Universiti Teknologi Malaysia</p>
 
     </footer>
 
